@@ -1,6 +1,6 @@
 # REF-010 delivery — 7 December 2026
 
-Status: PARTIAL — personalized implementation and private review version; requested GitHub/Vercel production release pending.
+Status: SOURCE TRANSFER COMPLETE — personalized implementation and private review version delivered; Vercel release and native WebGL QA pending.
 
 Source: https://github.com/gireeshkumarreddy/cinematic-portofilo
 Pinned upstream: e61ebf780d63c8941469e070fe08bd7d261495f4
@@ -28,6 +28,21 @@ Rollback: upstream commit above. All original tracked assets retained in private
 ## Outstanding
 - Native WebGL review on a supported browser at requested desktop/tablet/mobile sizes, including reduced-motion behavior and finale transitions.
 - Owner review of AI-assisted facial likeness and fictional editorial car artwork.
-- Private GitHub repository creation and full-history transfer, then GitHub-connected Vercel release. Connector read access was recovered by selecting the Dilux Lane connection; available GitHub tools do not expose repository creation and local gh is unauthenticated. Existing similarly named Cinematic Website was not modified.
+- GitHub-connected Vercel release, to be performed by the owner's WhatsApp agent after QA. No Vercel project named `dilux-lane-cinematic-portfolio` was found at this status check. Existing similarly named Cinematic Website was not modified.
 
 Private preview is a review deliverable, not a declaration that public release gates passed.
+
+## GitHub transfer verified
+
+- Private repository: https://github.com/diluxlane/Dilux-Lane-Cinematic-Portfolio
+- Branch: `main`
+- Implementation commit: `399f282dc0124554c593fd60cc05b5145a2568b7`
+- Verified implementation tree: `bbe1cefeee27fab795ffcb7d8de7868d7fe30f8f`
+- Preserved upstream parent: `e61ebf780d63c8941469e070fe08bd7d261495f4`
+- Transfer bundle SHA-256: `97a03bb297e696ba2c7e94624f23453a5742c09dffa3760f9c21135c71e01235`
+- One-time checksum-verified import job succeeded. Temporary transfer files and workflow are absent from the final source tree.
+- Subsequent documentation-only commits update handoff status without changing implementation or assets.
+
+## WhatsApp agent deployment handoff
+
+Use current `main`; compare implementation against the verified commit above. Vercel team: `diluxln`. Project: `dilux-lane-cinematic-portfolio`. Framework: Other/static. Root: repository root. Build: `python3 package-site.py`. Output: `dist`. Verify Python availability in the build environment, the allowlisted artifact, native WebGL, fallback, mobile layout and navigation before public release. Return the actual deployed commit and URL. Update the public showcase only with approved screenshots and accurate release status.
