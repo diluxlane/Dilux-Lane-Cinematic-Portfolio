@@ -16,4 +16,4 @@ User declared source and asset permission in the attached approved REF-010 brief
 
 ## QA and release status
 
-See `docs/DELIVERY.md`. A private review site is supplied. The requested private GitHub repository and GitHub-connected Vercel production deployment are not provisioned. Do not describe the private review URL as that Vercel release. Public release remains pending native WebGL visual QA and owner likeness review. No existing portfolio, Netlify or DNS settings were changed.
+See `docs/DELIVERY.md`. A private review site is supplied. The private GitHub source transfer is complete. Implementation commit `399f282dc0124554c593fd60cc05b5145a2568b7` and its tree were verified against the prepared build, with upstream history preserved. Vercel deployment is assigned to the owner's WhatsApp agent and remains pending. Do not describe the private review URL as that Vercel release. Public release remains pending native WebGL visual QA and owner likeness review. No existing portfolio, Netlify or DNS settings were changed.
