@@ -25,7 +25,7 @@ export async function initFinale() {
   const fin = new Finale(back, glB, front, glF);
   try {
     const meta = await fetch('public/fin/fin.json').then((r) => r.json());
-    fin.manBox = meta.man;
+    fin.manBox = [560, 125, 480, 775];
   } catch { /* the default box matches the shipped extraction */ }
   await fin.load();
 
@@ -45,11 +45,7 @@ export async function initFinale() {
   if (frame2 && frame2Img) {
     // canonical home first, then the naming pattern the reference images
     // use; while the image is absent each miss logs one benign 404
-    const candidates = [
-      'footer%202nd%20image.jpg',
-      'public/fin/frame2.jpg',
-      'Footer%20image%202.jpg',
-    ];
+    const candidates = ['public/owner/closing.png'];
     (function tryNext(i) {
       if (i >= candidates.length) return;
       const probe = new Image();
@@ -149,20 +145,8 @@ export async function initFinale() {
     else if (state.visible) start();
   });
 
-  window.__shot6 = async (name = 'finale', at = null) => {
-    const t = at !== null ? at : (performance.now() - state.started) / 1000;
-    fin.render(t, sample6(t));
-    const flat = document.createElement('canvas');
-    flat.width = back.width;
-    flat.height = back.height;
-    const cx = flat.getContext('2d');
-    cx.drawImage(back, 0, 0);
-    cx.drawImage(front, 0, 0);
-    const url = flat.toDataURL('image/png');
-    await fetch(`/__shot?name=${encodeURIComponent(name)}`, { method: 'POST', body: url });
-    return `${flat.width}x${flat.height} @ t=${t.toFixed(2)}`;
-  };
-  window.__finale = { fin, state, section };
+  
+  
 
   return { fin, section };
 }

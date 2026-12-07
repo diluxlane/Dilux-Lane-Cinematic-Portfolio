@@ -51,7 +51,7 @@ export async function initChrono() {
     el.setAttribute('aria-label', `${y.year} — ${y.key}`);
     el.innerHTML =
       `<span class="yr__frame">`
-      + `<img class="yr__img" src="public/years/${y.year}.jpg" alt="" `
+      + `<img class="yr__img" src="${["public/owner/Dilux-Lane-Orbit-Website-Showcase.webp","public/owner/Dilux-Lane-Motion-Portfolio-Showcase.webp","public/owner/Aurevella-Website-Showcase.webp","public/owner/Dilux-Lane-Systems-Portfolio-Showcase.webp","public/owner/Zyberlane-Matter-Showcase.webp","public/owner/Zyberlane-Website-Showcase.webp"][i]}" alt="" `
       + `loading="lazy" decoding="async">`
       + `<span class="yr__body">`
       + `<span class="yr__year">${y.year}</span>`
@@ -196,22 +196,8 @@ export async function initChrono() {
   });
 
   // review hook, same contract as the other two scenes
-  window.__shot3 = async (name = 'chrono', at = null) => {
-    const t = at !== null ? at : (performance.now() - state.started) / 1000;
-    chrono.render(t, 0.016);
-    // flatten both layers, back canvas then front, exactly as stacked
-    const flat = document.createElement('canvas');
-    flat.width = canvas.width;
-    flat.height = canvas.height;
-    const c2 = flat.getContext('2d');
-    c2.drawImage(canvas, 0, 0);
-    if (chrono.front) c2.drawImage(chrono.front.canvas, 0, 0);
-    const url = flat.toDataURL('image/png');
-    await fetch(`/__shot?name=${encodeURIComponent(name)}`,
-      { method: 'POST', body: url });
-    return `${canvas.width}x${canvas.height} @ t=${t.toFixed(2)}`;
-  };
-  window.__chrono = chrono;
+  
+  
 
   return { chrono, section, setTarget };
 }

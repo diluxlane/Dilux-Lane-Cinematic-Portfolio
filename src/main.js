@@ -6,7 +6,7 @@
 // everything needed for the first eight seconds is in hand.
 
 import { Stage } from './gl/stage.js';
-import { Clip } from './lib/clip.js';
+import { StillClip } from './lib/clip.js';
 import { computeLayout } from './scene/layout.js';
 import { buildWord, fontsReady } from './scene/type.js';
 import { Furniture } from './scene/furniture.js';
@@ -53,13 +53,6 @@ async function main() {
 
   if (!app.stage.ok) return degrade('WebGL unavailable');
 
-  let manifest;
-  try {
-    manifest = await fetch(`${MEDIA}manifest.json`).then((r) => r.json());
-  } catch {
-    return degrade('media manifest missing');
-  }
-
   const steps = 4;
   let done = 0;
   const tick = () => { bootFill.style.width = `${(++done / steps) * 100}%`; };
@@ -74,18 +67,7 @@ async function main() {
     }).then(tick),
   ]);
 
-  const mk = (name, loopFade) => {
-    const c = manifest.clips[name];
-    return new Clip({
-      src: [
-        { url: MEDIA + c.webm, type: 'video/webm' },
-        { url: MEDIA + c.mp4, type: 'video/mp4' },
-      ],
-      poster: MEDIA + c.poster,
-      w: c.w, h: c.h, track: c.track, loopFade,
-    });
-  };
-  app.clips.hero = mk('hero', 0.7);
+  app.clips.hero = new StillClip('public/owner/figure.png');
 
   layout();
   window.addEventListener('resize', debounce(layout, 140));
@@ -102,13 +84,13 @@ async function main() {
   // the later scenes build while the hero plays, so scrolling into them is
   // instant; each one runs only while it is actually on screen
   initUniverse().then((u) => { app.universe = u; })
-    .catch((e) => console.warn('[gireesh] universe unavailable:', e.message));
+    .catch((e) => console.warn('[dilux] universe unavailable:', e.message));
   initChrono().then((c) => { app.chrono = c; })
-    .catch((e) => console.warn('[gireesh] chrono unavailable:', e.message));
+    .catch((e) => console.warn('[dilux] chrono unavailable:', e.message));
   initGallery().then((g) => { app.gallery = g; })
-    .catch((e) => console.warn('[gireesh] gallery unavailable:', e.message));
+    .catch((e) => console.warn('[dilux] gallery unavailable:', e.message));
   initFinale().then((f) => { app.finale = f; })
-    .catch((e) => console.warn('[gireesh] finale unavailable:', e.message));
+    .catch((e) => console.warn('[dilux] finale unavailable:', e.message));
 
   if (!playing) return awaitGesture();
   begin();
@@ -145,8 +127,7 @@ function begin() {
       renderStill();
       window.addEventListener('resize', debounce(renderStill, 160));
     };
-    c.el.addEventListener('seeked', still, { once: true });
-    c.el.currentTime = Math.min(6, (c.duration || 8) * 0.6);
+    still();
     return;
   }
   requestAnimationFrame(frame);
@@ -233,14 +214,14 @@ function frame(now) {
 // --------------------------------------------------------------------------
 
 function degrade(reason) {
-  console.warn('[gireesh] falling back:', reason);
+  console.warn('[dilux] falling back:', reason);
   root.classList.remove('is-booting');
   root.classList.add('is-fallback');
   boot.classList.add('is-done');
   for (const [, name] of CUES) root.classList.add(`is-${name}`);
   document.querySelector('.stage-wrap').insertAdjacentHTML('afterbegin',
-    '<div class="fallback"><p>GIREESH</p>'
-    + '<small>Welcome to my world</small></div>');
+    '<div class="fallback"><p>DILUX</p>'
+    + '<small>AI-Native Builder &amp; Explorer</small><p><a href="https://dilux-lane-orbit-website-zyberlane.vercel.app">Explore my portfolio</a></p></div>');
 }
 
 function renderStill() {
@@ -263,8 +244,8 @@ menu?.querySelectorAll('a').forEach((a, i) => a.style.setProperty('--i', i));
 function setMenu(open) {
   burger.setAttribute('aria-expanded', String(open));
   root.classList.toggle('is-menu', open);
-  if (open) menu.hidden = false;
-  else setTimeout(() => { if (!root.classList.contains('is-menu')) menu.hidden = true; }, 500);
+  if (open) { menu.hidden = false; menu.querySelector('a')?.focus({preventScroll:true}); } else { burger.focus({preventScroll:true}); }
+  if (!open) setTimeout(() => { if (!root.classList.contains('is-menu')) menu.hidden = true; }, 500);
 }
 burger?.addEventListener('click', () =>
   setMenu(burger.getAttribute('aria-expanded') !== 'true'));
@@ -307,17 +288,9 @@ document.addEventListener('visibilitychange', () => {
 // task, because the context is created without preserveDrawingBuffer. Rendering
 // here rather than piggy-backing on the animation loop means it still works when
 // the tab is hidden and rAF is throttled to a stop.
-window.__shot = async (name = 'shot', at = null) => {
-  if (!app.word) return 'not ready';
-  const t = at !== null ? at : (performance.now() - app.t0) / 1000;
-  app.stage.render(sample(t, app.word.letters.length, app.order), t, app.clips);
-  const url = app.stage.canvas.toDataURL('image/png');
-  await fetch(`/__shot?name=${encodeURIComponent(name)}`,
-    { method: 'POST', body: url });
-  return `${app.stage.canvas.width}x${app.stage.canvas.height} @ t=${t.toFixed(2)}`;
-};
+
 
 // live tuning of the letter surface while matching the reference art
-window.__tune = (k, v) => { app.stage[k] = v; return app.stage[k]; };
+
 
 main().catch((e) => degrade(e.message));

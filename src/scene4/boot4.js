@@ -45,18 +45,20 @@ export async function initGallery() {
   order.forEach((ci, k) => { rank[ci] = k; });
 
   const cards = CARDS.map((c, i) => {
-    const el = document.createElement('button');
-    el.type = 'button';
+    const el = document.createElement('a');
+    el.href = c.url;
+    el.target = '_blank'; el.rel = 'noopener noreferrer';
     el.className = 'g-card';
     el.dataset.i = String(i);
+    el.style.setProperty('--card-aspect', String(c.box[2]/c.box[3]));
     el.setAttribute('aria-label', `Project — ${c.title}`);
     el.style.setProperty('--tint',
       `rgba(${c.tint.map((v, k) => k < 3 ? Math.round(v * 255) : v)}, 0.5)`);
     el.style.zIndex = String(10 + Math.round((1 - c.depth) * 20));
     el.style.setProperty('--i', String(i));   // float dephasing
     el.innerHTML = `<span class="g-card__in">`
-      + `<img src="public/projects/${c.id}.png" alt="" `
-      + `draggable="false" loading="eager" decoding="async"></span>`;
+      + `<img src="${c.image}" alt="" `
+      + `draggable="false" loading="eager" decoding="async"><span class="g-card__caption">${c.title}<small>${c.kind}</small></span></span>`;
     deck.appendChild(el);
     return el;
   });
@@ -228,14 +230,8 @@ export async function initGallery() {
   labels.forEach((el, i) => el.style.setProperty('--li', String(i)));
 
   // review hook: canvas only (the cards are DOM; screenshot the pane for those)
-  window.__shot4 = async (name = 'gallery', at = null) => {
-    const t = at !== null ? at : (performance.now() - state.started) / 1000;
-    gallery.render(t, sample4(t));
-    const url = canvas.toDataURL('image/png');
-    await fetch(`/__shot?name=${encodeURIComponent(name)}`, { method: 'POST', body: url });
-    return `${canvas.width}x${canvas.height} @ t=${t.toFixed(2)}`;
-  };
-  window.__gallery = { gallery, state, section };
+  
+  
 
   return { gallery, section };
 }

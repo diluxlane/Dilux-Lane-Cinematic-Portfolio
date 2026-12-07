@@ -33,8 +33,8 @@ export class Finale {
 
   async load() {
     const [plate, man, grain] = await Promise.all([
-      loadImage('public/fin/plate.jpg'),
-      loadImage('public/fin/man.png'),
+      loadImage('public/owner/finale.png'),
+      loadImage('public/owner/figure.png'),
       loadImage('public/tex/grain.png'),
     ]);
     upload(this.back.gl, this.texB.plate, plate);

@@ -1,0 +1,86 @@
+[
+  {
+    "title": "Divine Tattoo",
+    "kind": "Client website",
+    "url": "https://divinetattoo.vercel.app/",
+    "image": "public/owner/Divine-Tattoo-Website-Showcase.webp",
+    "repository": "https://github.com/diluxlane/Divine-Tattoo-Website-Showcase"
+  },
+  {
+    "title": "Zyberlane",
+    "kind": "Founder website",
+    "url": "https://zyberlane.com",
+    "image": "public/owner/Zyberlane-Website-Showcase.webp",
+    "repository": "https://github.com/diluxlane/Zyberlane-Website-Showcase"
+  },
+  {
+    "title": "Bloomframe",
+    "kind": "Concept adaptation",
+    "url": "https://bloomframe-website-zyberlane.vercel.app/",
+    "image": "public/owner/Bloomframe-Website-Showcase.webp",
+    "repository": "https://github.com/diluxlane/Bloomframe-Website-Showcase"
+  },
+  {
+    "title": "Aurevella",
+    "kind": "Concept adaptation",
+    "url": "https://aurevella-website-zyberlane.vercel.app/",
+    "image": "public/owner/Aurevella-Website-Showcase.webp",
+    "repository": "https://github.com/diluxlane/Aurevella-Website-Showcase"
+  },
+  {
+    "title": "Motion Portfolio",
+    "kind": "Personal adaptation",
+    "url": "https://dilux-lane-motion-portfolio-zyberlane.vercel.app",
+    "image": "public/owner/Dilux-Lane-Motion-Portfolio-Showcase.webp",
+    "repository": "https://github.com/diluxlane/Dilux-Lane-Motion-Portfolio-Showcase"
+  },
+  {
+    "title": "Systems Portfolio",
+    "kind": "Personal adaptation",
+    "url": "https://dilux-lane-systems-portfolio-zyberlane.vercel.app",
+    "image": "public/owner/Dilux-Lane-Systems-Portfolio-Showcase.webp",
+    "repository": "https://github.com/diluxlane/Dilux-Lane-Systems-Portfolio-Showcase"
+  },
+  {
+    "title": "Slowbrew",
+    "kind": "Concept adaptation",
+    "url": "https://slowbrew-website-zyberlane.vercel.app/",
+    "image": "public/owner/Slowbrew-Website-Showcase.webp",
+    "repository": "https://github.com/diluxlane/Slowbrew-Website-Showcase"
+  },
+  {
+    "title": "Atlas",
+    "kind": "Spatial experiment",
+    "url": "https://zyberlane-atlas.vercel.app",
+    "image": "public/owner/Zyberlane-Atlas-Showcase.webp",
+    "repository": "https://github.com/diluxlane/Zyberlane-Atlas-Showcase"
+  },
+  {
+    "title": "Prism",
+    "kind": "XR experiment",
+    "url": "https://zyberlane-prism.vercel.app",
+    "image": "public/owner/Zyberlane-Prism-Showcase.webp",
+    "repository": "https://github.com/diluxlane/Zyberlane-Prism-Showcase"
+  },
+  {
+    "title": "Orbit",
+    "kind": "Personal portfolio",
+    "url": "https://dilux-lane-orbit-website-zyberlane.vercel.app",
+    "image": "public/owner/Dilux-Lane-Orbit-Website-Showcase.webp",
+    "repository": "https://github.com/diluxlane/Dilux-Lane-Orbit-Website-Showcase"
+  },
+  {
+    "title": "Matter",
+    "kind": "Particle experiment",
+    "url": "https://zyberlane-matter.vercel.app",
+    "image": "public/owner/Zyberlane-Matter-Showcase.webp",
+    "repository": "https://github.com/diluxlane/Zyberlane-Matter-Showcase"
+  },
+  {
+    "title": "R\u00eaverie",
+    "kind": "Concept adaptation",
+    "url": "https://reverie-website-zyberlane.vercel.app/",
+    "image": "public/owner/Reverie-Website-Showcase.webp",
+    "repository": "https://github.com/diluxlane/Reverie-Website-Showcase"
+  }
+]

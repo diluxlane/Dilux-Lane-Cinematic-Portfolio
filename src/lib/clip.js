@@ -98,3 +98,11 @@ export class Clip {
     return 1;
   }
 }
+
+// Approved still-image replacement retains original compositor and timing.
+export class StillClip {
+ constructor(src) { this.el = new Image(); this.ready=false; this.duration=0; this._uploaded=false; this.promise=new Promise((resolve,reject)=>{this.el.onload=()=>{this.w=this.el.naturalWidth;this.h=this.el.naturalHeight;this.ready=true;resolve(this);};this.el.onerror=()=>reject(new Error('Portrait failed to load'));}); this.el.src=src; }
+ whenReady(){return this.promise;} async play(){await this.promise;return true;}
+ pause(){} poll(){if(this.ready&&!this._uploaded){this._uploaded=true;return true;}return false;}
+ box(){return [0.23,0.012,0.75,0.995];} seamFade(){return 1;}
+}

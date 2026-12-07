@@ -11,35 +11,57 @@
 
 export const YEARS = [
   {
-    year: 2021,
-    key: 'Beginning',
-    lines: ['New city', 'New chapter', 'Bigger dreams'],
+    "year": "01",
+    "key": "Curiosity",
+    "lines": [
+      "Technology",
+      "Questions",
+      "Possibilities"
+    ]
   },
   {
-    year: 2022,
-    key: 'Exploration',
-    lines: ['Learned design', 'Found direction'],
+    "year": "02",
+    "key": "Story",
+    "lines": [
+      "Film and editing",
+      "Visual storytelling"
+    ]
   },
   {
-    year: 2023,
-    key: 'Practice',
-    lines: ['Built skills', 'Made projects', 'Kept going'],
+    "year": "03",
+    "key": "Design",
+    "lines": [
+      "Branding",
+      "Interfaces",
+      "Interaction"
+    ]
   },
   {
-    year: 2024,
-    key: 'Growth',
-    lines: ['Real projects', 'Real people', 'Real learning'],
+    "year": "04",
+    "key": "Build",
+    "lines": [
+      "Web experiences",
+      "AI-assisted development"
+    ]
   },
   {
-    year: 2025,
-    key: 'Opportunities',
-    lines: ['Collaborated', 'Solved problems', 'Stepped up'],
+    "year": "05",
+    "key": "Explore",
+    "lines": [
+      "AI agents",
+      "Automation",
+      "Physical AI"
+    ]
   },
   {
-    year: 2026,
-    key: 'Next chapter',
-    lines: ['Bigger goals', 'More impact', 'Still designing'],
-  },
+    "year": "06",
+    "key": "Next",
+    "lines": [
+      "Zyberlane",
+      "Keep learning",
+      "Build beyond boundaries"
+    ]
+  }
 ];
 
 // measured in the 1280x720 reference, stored as fractions of the frame

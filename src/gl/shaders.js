@@ -160,12 +160,8 @@ out vec4 frag;
 // a person inside a letter requires: the quad is the glyph, the sampling is his.
 vec4 sampleClip(vec2 uv){
   if(uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) return vec4(0.0);
-  // colour occupies the left half, matte the right; inset by a texel so chroma
-  // subsampling across the seam cannot bleed one into the other
-  vec2 c = vec2(clamp(uv.x * 0.5, uTexel.x, 0.5 - uTexel.x), uv.y);
-  vec3 col = texture(uClip, c).rgb;
-  float a = texture(uClip, c + vec2(0.5, 0.0)).r;
-  return vec4(col, a);
+  vec4 rgba = texture(uClip, uv);
+  return vec4(rgba.rgb * rgba.a, rgba.a);
 }
 
 void main(){
