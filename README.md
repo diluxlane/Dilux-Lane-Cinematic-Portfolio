@@ -2,6 +2,10 @@
 
 Personal cinematic portfolio adapted from Gireesh Kumar Reddy's source at https://github.com/gireeshkumarreddy/cinematic-portofilo, pinned commit `e61ebf780d63c8941469e070fe08bd7d261495f4`.
 
+**Live demo:** https://dilux-lane-cinematic-portfolio-zyberlane.vercel.app
+
+Inspired by Gireesh Kumar Reddy. Adapted and presented by Zyberlane.
+
 ## Run
 
 Run `python3 package-site.py`, then serve `dist/` over HTTP (`python3 -m http.server 8080 --directory dist`). No dependency installation, database, analytics or backend is required. The renderer remains vanilla ES modules and custom WebGL2. The unchanged native timelines, coordinates, fonts and shader architecture are retained except the approved static portrait texture adapter.
@@ -17,3 +21,4 @@ User declared source and asset permission in the attached approved REF-010 brief
 ## QA and release status
 
 See `docs/DELIVERY.md`. A private review site is supplied. The private GitHub source transfer is complete. Implementation commit `399f282dc0124554c593fd60cc05b5145a2568b7` and its tree were verified against the prepared build, with upstream history preserved. Vercel deployment is assigned to the owner's WhatsApp agent and remains pending. Do not describe the private review URL as that Vercel release. Public release remains pending native WebGL visual QA and owner likeness review. No existing portfolio, Netlify or DNS settings were changed.
+
